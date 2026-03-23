@@ -1524,6 +1524,157 @@
     font-weight: 300;
   }
 
+  /* ═══════════════════════════════════════════════════════════
+     MOBILE RESPONSIVE — S23 / telas verticais (≤ 640px)
+  ═══════════════════════════════════════════════════════════ */
+
+  /* ── BOTÃO HAMBÚRGUER ───────────────────────────────────── */
+  #menu-btn {
+    display: none;
+    align-items: center; justify-content: center;
+    width: 36px; height: 36px;
+    background: transparent; border: none;
+    border-radius: var(--radius);
+    cursor: pointer; font-size: 20px;
+    color: var(--text-muted); flex-shrink: 0;
+    transition: background 0.12s;
+  }
+  #menu-btn:hover { background: var(--surface2); }
+
+  /* ── OVERLAY FUNDO SIDEBAR MOBILE ───────────────────────── */
+  #sidebar-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 199;
+    backdrop-filter: blur(2px);
+  }
+  #sidebar-overlay.visible { display: block; }
+
+  /* ── BARRA DE NAVEGAÇÃO INFERIOR (mobile) ───────────────── */
+  #bottom-nav {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: var(--sidebar-bg);
+    border-top: 1px solid var(--sidebar-border);
+    z-index: 100;
+    align-items: stretch;
+    padding: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bn-item {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 3px; cursor: pointer; padding: 6px 2px 4px;
+    font-size: 9.5px; color: var(--sidebar-muted);
+    font-family: var(--font-mono); letter-spacing: 0.3px;
+    border: none; background: transparent;
+    transition: color 0.13s, background 0.13s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bn-item .bn-icon { font-size: 18px; line-height: 1; }
+  .bn-item.active   { color: var(--sidebar-accent); }
+  .bn-item:active   { background: var(--sidebar-hover); }
+
+  @media (max-width: 640px) {
+
+    /* Mostrar hambúrguer e bottom nav */
+    #menu-btn   { display: flex; }
+    #bottom-nav { display: flex; }
+
+    /* Sidebar vira drawer lateral */
+    #sidebar {
+      position: fixed; left: 0; top: 0; bottom: 0;
+      z-index: 200;
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(.4,0,.2,1);
+      box-shadow: none;
+      width: 280px !important; min-width: 280px !important;
+    }
+    #sidebar.open {
+      transform: translateX(0);
+      box-shadow: 4px 0 32px rgba(0,0,0,0.35);
+    }
+
+    /* Main ocupa tela toda */
+    #main { width: 100%; }
+
+    /* Topbar compacto */
+    #topbar {
+      padding: 10px 14px 10px;
+      gap: 8px;
+    }
+    #chapter-title { font-size: 16px; }
+    #topbar-stats  { display: none; }
+    #mark-all-btn  { font-size: 11px; padding: 4px 8px; }
+    #reset-btn     { display: none; }
+
+    /* Tribunal tabs — scroll horizontal */
+    #tribunal-tabs {
+      padding: 10px 14px 0;
+      overflow-x: auto; flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #tribunal-tabs::-webkit-scrollbar { display: none; }
+    .tribunal-tab { white-space: nowrap; padding: 6px 14px; font-size: 12px; }
+
+    /* Status filters — scroll horizontal */
+    #status-filters {
+      padding: 8px 14px 0;
+      overflow-x: auto; flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #status-filters::-webkit-scrollbar { display: none; }
+    .status-filter { white-space: nowrap; font-size: 10.5px; }
+
+    /* Content area */
+    #content-area { padding: 0 12px 80px; }
+
+    /* Grid de súmulas: coluna única */
+    .sumula-grid {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding-top: 12px;
+    }
+    .sumula-card { padding: 13px 14px; }
+
+    /* Páginas internas */
+    #progress-page  { padding: 20px 16px 80px; }
+    #schedule-page  { padding: 20px 16px 80px !important; }
+    #flashcard-page { padding: 20px 16px 80px !important; }
+    #quiz-page      { padding: 20px 16px 80px !important; }
+    #sr-page        { padding: 20px 16px 80px !important; }
+
+    /* Progresso: cards em coluna */
+    .prog-overview { grid-template-columns: 1fr; gap: 10px; margin-bottom: 24px; }
+    .prog-card { padding: 20px 18px 18px; }
+    .prog-card-num { font-size: 52px; }
+    .prog-title { font-size: 26px; }
+
+    /* Cronograma */
+    .sched-overview { grid-template-columns: 1fr 1fr !important; }
+    .sched-grid     { grid-template-columns: 1fr !important; }
+
+    /* Flashcards */
+    .fc-scene { max-width: 100% !important; }
+
+    /* Modais */
+    #day-modal    { width: 96% !important; max-width: 100% !important; padding: 20px 16px !important; }
+    #sr-modal     { width: 96% !important; max-width: 100% !important; }
+    #backup-modal { padding: 22px 18px !important; }
+
+    /* Quiz */
+    .qz-question-card { padding: 16px !important; }
+    .qz-option        { padding: 10px 14px !important; }
+
+    /* Revisão espaçada */
+    #sr-session-box { padding: 16px !important; }
+    .sr-card-face   { min-height: 120px !important; padding: 16px !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -1618,7 +1769,8 @@
   <div id="main">
     <!-- TOPBAR -->
     <div id="topbar">
-      <div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="menu-btn" onclick="toggleSidebar()" aria-label="Menu">☰</button>
         <div id="chapter-title">Direito Constitucional</div>
       </div>
       <div class="topbar-right">
@@ -3702,6 +3854,92 @@ window.navToSumula = function(chapter, tribunal, num) {
     }, 3000);
   }
 
+})();
+</script>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- BOTTOM NAV (mobile) -->
+<nav id="bottom-nav">
+  <button class="bn-item active" id="bn-sumulas" onclick="showSumulas();setBottomNav('bn-sumulas')">
+    <span class="bn-icon">≡</span>Súmulas
+  </button>
+  <button class="bn-item" id="bn-progress" onclick="showProgress();setBottomNav('bn-progress')">
+    <span class="bn-icon">◎</span>Progresso
+  </button>
+  <button class="bn-item" id="bn-sr" onclick="showSR();setBottomNav('bn-sr')">
+    <span class="bn-icon">↻</span>Revisão
+  </button>
+  <button class="bn-item" id="bn-flashcards" onclick="showFlashcards();setBottomNav('bn-flashcards')">
+    <span class="bn-icon">◈</span>Flashcards
+  </button>
+  <button class="bn-item" id="bn-quiz" onclick="showQuiz();setBottomNav('bn-quiz')">
+    <span class="bn-icon">◉</span>Questões
+  </button>
+  <button class="bn-item" id="bn-menu" onclick="toggleSidebar()">
+    <span class="bn-icon">☰</span>Menu
+  </button>
+</nav>
+
+<script>
+/* ── MOBILE SIDEBAR TOGGLE ─────────────────────────────── */
+function toggleSidebar() {
+  var sidebar  = document.getElementById('sidebar');
+  var overlay  = document.getElementById('sidebar-overlay');
+  var isOpen   = sidebar.classList.toggle('open');
+  if (isOpen) {
+    overlay.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  } else {
+    overlay.classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+}
+
+function closeSidebarOnNav() {
+  var sidebar = document.getElementById('sidebar');
+  if (sidebar.classList.contains('open')) toggleSidebar();
+}
+
+/* Fechar sidebar ao navegar (mobile) */
+['nav-sumulas','nav-progress','nav-schedule','nav-flashcards','nav-quiz','nav-sr'].forEach(function(id) {
+  var el = document.getElementById(id);
+  if (el) el.addEventListener('click', closeSidebarOnNav);
+});
+
+/* Fechar ao selecionar capítulo */
+document.addEventListener('click', function(e) {
+  if (e.target.closest && e.target.closest('.chapter-item')) {
+    closeSidebarOnNav();
+  }
+});
+
+/* ── BOTTOM NAV ACTIVE STATE ───────────────────────────── */
+function setBottomNav(activeId) {
+  document.querySelectorAll('.bn-item').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  var el = document.getElementById(activeId);
+  if (el) el.classList.add('active');
+}
+
+/* Sincronizar bottom nav com nav lateral */
+(function() {
+  var map = {
+    'nav-sumulas':    'bn-sumulas',
+    'nav-progress':   'bn-progress',
+    'nav-schedule':   null,
+    'nav-flashcards': 'bn-flashcards',
+    'nav-quiz':       'bn-quiz',
+    'nav-sr':         'bn-sr'
+  };
+  Object.keys(map).forEach(function(navId) {
+    var el = document.getElementById(navId);
+    if (el && map[navId]) {
+      el.addEventListener('click', function() { setBottomNav(map[navId]); });
+    }
+  });
 })();
 </script>
 
